@@ -4,49 +4,328 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Minh Phạm | Portfolio</title>
+  <meta name="description" content="Minh Phạm — Business Analytics & Consulting portfolio." />
+
   <style>
-    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;max-width:920px;margin:64px auto;padding:0 18px;line-height:1.6}
-    h1{margin:0 0 8px}
-    .sub{color:#555;margin:0 0 18px}
-    a{color:#0b66ff;text-decoration:none}
-    a:hover{text-decoration:underline}
-    .card{border:1px solid #eee;border-radius:16px;padding:18px 18px;margin:14px 0}
-    ul{margin:8px 0 0 18px}
-    .tag{display:inline-block;border:1px solid #eee;border-radius:999px;padding:4px 10px;margin:6px 6px 0 0;color:#444;font-size:14px}
+    :root{
+      --bg:#f5f8fb;
+      --card:#ffffff;
+      --text:#0b2239;
+      --muted:#566372;
+      --line:#e7edf3;
+      --brand:#0ea5e9;
+      --shadow: 0 10px 30px rgba(11,34,57,.08);
+      --radius: 18px;
+      --max: 1080px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text);
+      background: linear-gradient(180deg, #eef6ff 0%, var(--bg) 30%, #ffffff 100%);
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+    /* NAV */
+    .nav{
+      position:sticky;top:0;z-index:10;
+      background:rgba(255,255,255,.78);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      height:64px;
+      gap:14px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;font-weight:800;
+      letter-spacing:.2px;
+      text-decoration:none;
+    }
+    .dot{width:12px;height:12px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 6px rgba(14,165,233,.15)}
+    .menu{display:flex;gap:18px;flex-wrap:wrap}
+    .menu a{
+      text-decoration:none;
+      color:var(--muted);
+      font-weight:600;
+      padding:8px 10px;border-radius:999px;
+    }
+    .menu a:hover{background:#f1f6fb;color:var(--text)}
+    /* HERO */
+    .hero{padding:64px 0 24px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap:22px;
+      align-items:center;
+    }
+    .pill{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:8px 12px;border:1px solid var(--line);
+      border-radius:999px;background:rgba(255,255,255,.7);
+      color:var(--muted);font-weight:600;font-size:14px;
+    }
+    h1{font-size:44px;line-height:1.08;margin:14px 0 12px}
+    .lead{font-size:18px;color:var(--muted);margin:0 0 18px;max-width:62ch}
+    .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:10px 14px;border-radius:12px;border:1px solid var(--line);
+      background:rgba(255,255,255,.8);
+      text-decoration:none;font-weight:700;color:var(--text);
+    }
+    .btn.primary{background:var(--text);color:#fff;border-color:var(--text)}
+    .btn:hover{transform:translateY(-1px)}
+    .hero-card{
+      background:rgba(255,255,255,.82);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+    }
+    .hero-card h3{margin:0 0 8px;font-size:16px}
+    .meta{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+    /* SECTIONS */
+    section{padding:34px 0}
+    .section-title{
+      font-size:24px;margin:0 0 14px;
+      letter-spacing:.2px;
+    }
+    .grid-2{
+      display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow: 0 8px 22px rgba(11,34,57,.05);
+    }
+    .card h3{margin:0 0 8px;font-size:18px}
+    .muted{color:var(--muted)}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .tag{
+      font-size:13px;font-weight:700;color:#0b2239;
+      border:1px solid var(--line);
+      background:#f7fbff;border-radius:999px;
+      padding:6px 10px;
+    }
+    .item{display:flex;gap:12px}
+    .bullet{
+      flex:0 0 auto;
+      width:10px;height:10px;border-radius:50%;
+      background:var(--brand);margin-top:8px;
+      box-shadow:0 0 0 6px rgba(14,165,233,.12);
+    }
+    .item p{margin:0}
+    .subline{margin:6px 0 0;color:var(--muted);font-size:14px}
+    /* Footer */
+    footer{padding:30px 0 50px;color:var(--muted);border-top:1px solid var(--line);margin-top:20px}
+    /* Responsive */
+    @media (max-width: 860px){
+      .hero-grid{grid-template-columns:1fr}
+      h1{font-size:36px}
+      .grid-2{grid-template-columns:1fr}
+      .menu{gap:10px}
+    }
   </style>
 </head>
+
 <body>
-  <h1>Minh Phạm</h1>
-  <p class="sub">Business Analytics & Accounting @ UTS · Consulting · Data · Finance</p>
-
-  <p>
-    ✉️ <a href="mailto:youremail@gmail.com">youremail@gmail.com</a> ·
-    <a href="https://www.linkedin.com/in/your-linkedin">LinkedIn</a> ·
-    <a href="https://github.com/your-username">GitHub</a>
-  </p>
-
-  <div class="card">
-    <h2>Projects</h2>
-    <ul>
-      <li><b>Loan Approval Prediction</b> — KNIME/Excel, classification models, evaluation & insights. (add link)</li>
-      <li><b>Customer Analytics (Survey/O-Data)</b> — segmentation, ANOVA, behavior insights. (add link)</li>
-      <li><b>SQL Golf Database</b> — Postgres schema + queries + insights. (add link)</li>
-    </ul>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <span class="dot"></span>
+        <span>Minh Phạm</span>
+      </a>
+      <div class="menu">
+        <a href="#about">About Me</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
   </div>
 
-  <div class="card">
-    <h2>Experience</h2>
-    <ul>
-      <li>EY Vietnam — Business Consulting (Government & Public Sector)</li>
-      <li>KPMG Vietnam — Business Consultant Intern</li>
-      <li>DXCon — BA/DA Intern (Qualtrics CX/EX)</li>
-    </ul>
+  <!-- HERO -->
+  <div id="top" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="pill">Business Analytics & Accounting @ UTS · Consulting · Data · Finance</div>
+        <h1>Building insights that drive real business outcomes.</h1>
+        <p class="lead">
+          I’m Minh — interested in Business Analyst / Data Analyst / Consulting roles.
+          I enjoy turning messy data into clear decisions, and designing customer-centric solutions.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="https://www.linkedin.com/in/your-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="mailto:youremail@gmail.com">Email</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Quick Info</h3>
+        <p class="meta">
+          📍 Sydney / Vietnam<br/>
+          🎓 UTS — Accounting & Business Analytics<br/>
+          💼 Internships: EY, KPMG, DXCon (Qualtrics CX/EX)<br/>
+          🧰 Tools: Excel, SQL, Python, KNIME, Tableau, Qualtrics
+        </p>
+      </div>
+    </div>
   </div>
 
-  <div class="card">
-    <h2>Skills</h2>
-    <span class="tag">Excel</span><span class="tag">SQL</span><span class="tag">Python</span>
-    <span class="tag">KNIME</span><span class="tag">Tableau</span><span class="tag">Qualtrics</span>
-  </div>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <h2 class="section-title">About Me</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>What I do</h3>
+          <p class="muted" style="margin:0">
+            I combine business understanding with analytics to solve problems end-to-end:
+            defining the problem, preparing data, building analysis/models, and communicating insights.
+          </p>
+          <div class="tags">
+            <span class="tag">Data Analysis</span>
+            <span class="tag">Business Problem Solving</span>
+            <span class="tag">Stakeholder Communication</span>
+            <span class="tag">Customer Experience</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Strengths</h3>
+          <div class="item">
+            <span class="bullet"></span>
+            <p><b>Structured thinking</b><br><span class="subline">Turn ambiguous requests into clear scope + deliverables.</span></p>
+          </div>
+          <div class="item" style="margin-top:12px">
+            <span class="bullet"></span>
+            <p><b>Hands-on analytics</b><br><span class="subline">Excel/SQL/Python for cleaning, analysis, and modeling.</span></p>
+          </div>
+          <div class="item" style="margin-top:12px">
+            <span class="bullet"></span>
+            <p><b>Consulting mindset</b><br><span class="subline">Focus on impact, practicality, and storytelling.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <h2 class="section-title">Experience</h2>
+
+      <div class="card">
+        <h3>EY Vietnam — Business Consulting (Government & Public Sector)</h3>
+        <p class="subline">Intern · (add dates)</p>
+        <ul class="muted" style="margin:10px 0 0 18px">
+          <li>Add 1–2 strong bullets (impact + action + tools).</li>
+          <li>Example: Built dashboards / supported analysis / stakeholder workshops.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>KPMG Vietnam — Business Consultant Intern</h3>
+        <p class="subline">Intern · (add dates)</p>
+        <ul class="muted" style="margin:10px 0 0 18px">
+          <li>Add 1–2 strong bullets relevant to BA/DA.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3>DXCon — BA/DA Intern (Qualtrics CX/EX)</h3>
+        <p class="subline">Intern · (add dates)</p>
+        <ul class="muted" style="margin:10px 0 0 18px">
+          <li>Example: Designed CX/EX workflows and analyzed customer feedback for insights.</li>
+          <li>Example: Supported training/workshops and solution design using Qualtrics.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <h2 class="section-title">Projects</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Loan Approval Prediction (KNIME/Excel)</h3>
+          <p class="muted" style="margin:0">
+            Built classification models (logistic regression / decision tree), evaluated performance,
+            and summarized insights for business decision-making.
+          </p>
+          <div class="cta-row" style="margin-top:12px">
+            <a class="btn" href="#" target="_blank" rel="noopener">Report</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Customer Analytics (Survey + O-Data)</h3>
+          <p class="muted" style="margin:0">
+            Segmented customers, ran ANOVA to test group differences, and translated findings into persona insights.
+          </p>
+          <div class="cta-row" style="margin-top:12px">
+            <a class="btn" href="#" target="_blank" rel="noopener">Slides</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>SQL Golf Database (Postgres)</h3>
+          <p class="muted" style="margin:0">
+            Designed schema (players/tours/tournaments), loaded data, and wrote SQL queries/views to answer analytics questions.
+          </p>
+          <div class="cta-row" style="margin-top:12px">
+            <a class="btn" href="#" target="_blank" rel="noopener">ERD</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Qualtrics CX Projects</h3>
+          <p class="muted" style="margin:0">
+            CSAT / CES survey design, closed-loop workflows, and dashboarding recommendations (role-based).
+          </p>
+          <div class="cta-row" style="margin-top:12px">
+            <a class="btn" href="#" target="_blank" rel="noopener">Case Notes</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="section-title">Contact</h2>
+      <div class="card">
+        <p class="muted" style="margin:0">
+          Email: <a href="mailto:youremail@gmail.com">youremail@gmail.com</a><br/>
+          LinkedIn: <a href="https://www.linkedin.com/in/your-linkedin" target="_blank" rel="noopener">your-linkedin</a><br/>
+          GitHub: <a href="https://github.com/your-username" target="_blank" rel="noopener">your-username</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      © <span id="y"></span> Minh Phạm · Built with GitHub Pages
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
